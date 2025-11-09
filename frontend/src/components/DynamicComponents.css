@@ -1,0 +1,187 @@
+/* Styles pour les composants dynamiques */
+
+/* Animation de survol pour la sidebar */
+.dynamic-sidebar {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dynamic-sidebar:hover {
+  transform: translateX(0);
+}
+
+/* Animation des icônes */
+.menu-icon {
+  transition: all 0.2s ease-in-out;
+}
+
+.menu-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Effet de profondeur pour les cartes */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Animation des badges de notification */
+.notification-badge {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Effet de transition pour les éléments de navigation */
+.nav-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-item:hover::before {
+  transform: scaleX(1);
+}
+
+/* Animation d'apparition pour les labels */
+.sidebar-label {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.sidebar-expanded .sidebar-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Effet de glassmorphism pour la navigation */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Animation de rotation pour les icônes au survol */
+.rotate-icon {
+  transition: transform 0.3s ease;
+}
+
+.rotate-icon:hover {
+  transform: rotate(15deg);
+}
+
+/* Effet de focus pour l'accessibilité */
+.focus-visible:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Animation de chargement pour les éléments */
+.loading-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Responsive design pour les composants dynamiques */
+@media (max-width: 768px) {
+  .dynamic-sidebar {
+    width: 100% !important;
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    height: auto;
+    border-radius: 20px 20px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .sidebar-label {
+    display: none;
+  }
+}
+
+/* Mode sombre amélioré */
+.dark .dynamic-sidebar {
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  border-color: rgba(75, 85, 99, 0.5);
+}
+
+.dark .glass-nav {
+  background: rgba(17, 24, 39, 0.8);
+  border-color: rgba(75, 85, 99, 0.3);
+}
+
+/* Transitions fluides pour tous les éléments */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Solution CSS améliorée pour le contenu principal avec menu dynamique */
+/* Quand la sidebar est survolée, le contenu principal se déplace automatiquement */
+.dynamic-sidebar:hover ~ .flex-1 {
+  margin-left: 16rem !important; /* 256px - équivalent à w-64 */
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animation fluide pour le contenu principal */
+.flex-1 {
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Responsive pour le contenu principal */
+@media (max-width: 1024px) {
+  .dynamic-sidebar:hover ~ .flex-1 {
+    margin-left: 5rem !important; /* 80px - équivalent à w-20 */
+  }
+}
+
+/* Solution alternative plus précise pour le Dashboard */
+/* Cibler spécifiquement le contenu principal du Dashboard */
+.dynamic-sidebar:hover ~ .dashboard-main-content {
+  margin-left: 16rem !important;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animation pour le contenu principal du Dashboard */
+.dashboard-main-content {
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Responsive pour le Dashboard */
+@media (max-width: 1024px) {
+  .dynamic-sidebar:hover ~ .dashboard-main-content {
+    margin-left: 5rem !important;
+  }
+}

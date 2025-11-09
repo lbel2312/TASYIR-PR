@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="walletGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="45" fill="url(#walletGradient)" stroke="#ffffff" stroke-width="2"/>
+  
+  <!-- Wallet icon -->
+  <g transform="translate(25, 30)">
+    <!-- Wallet body -->
+    <rect x="0" y="10" width="50" height="30" rx="5" fill="#ffffff" stroke="#1F2937" stroke-width="1.5"/>
+    
+    <!-- Wallet fold -->
+    <rect x="0" y="10" width="50" height="8" rx="5" fill="#E5E7EB" stroke="#1F2937" stroke-width="1.5"/>
+    
+    <!-- Money symbol -->
+    <text x="25" y="32" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#10B981">$</text>
+    
+    <!-- Card slot -->
+    <rect x="5" y="25" width="40" height="8" rx="2" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+  </g>
+  
+  <!-- TASYIR text -->
+  <text x="50" y="85" font-family="Arial, sans-serif" font-size="8" font-weight="bold" text-anchor="middle" fill="#1F2937">TASYIR</text>
+</svg>

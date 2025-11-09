@@ -1,0 +1,15 @@
+{
+  "short_name": "TASYIR",
+  "name": "TASYIR - Gestion Financière Intelligente",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#10B981",
+  "background_color": "#F0FDF4"
+}

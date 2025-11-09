@@ -1,0 +1,1731 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts: Amiri (headings) & Cairo (body) */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap');
+
+/* Global font defaults */
+html, body {
+  font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Headings use Amiri */
+h1, h2, h3 {
+  font-family: 'Amiri', Georgia, 'Times New Roman', serif;
+}
+
+/* Design moderne et professionnel */
+:root {
+  --primary-color: #10b981;
+  --primary-dark: #059669;
+  --secondary-color: #3b82f6;
+  --accent-color: #8b5cf6;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --border-color: #e5e7eb;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* Suppression du soulignement par défaut des liens */
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* Règles globales pour TASYIR */
+a[href="/"] .no-underline,
+.no-underline {
+  text-decoration: none !important;
+}
+
+/* Espacement pour TASYIR */
+.space-x-3 > * + * {
+  margin-left: 0.75rem;
+}
+
+/* Styles RTL pour l'arabe */
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Pour l'arabe, inverser l'espacement */
+[dir="rtl"] .space-x-3 > * + * {
+  margin-left: 0;
+  margin-right: 0.75rem;
+}
+
+/* Correction pour les boutons de langue en RTL */
+[dir="rtl"] .language-switcher {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .language-switcher .space-x-2 > * + * {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+/* Correction spécifique pour les boutons FR et AR */
+[dir="rtl"] .language-switcher button {
+  margin-left: 0;
+  margin-right: 0.25rem;
+}
+
+[dir="rtl"] .language-switcher button:first-child {
+  margin-right: 0;
+}
+
+/* Correction pour l'espacement entre les boutons de langue */
+[dir="rtl"] .language-switcher .flex.items-center.space-x-2 > * + * {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+/* Correction pour maintenir l'espacement constant des boutons de langue */
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+[dir="rtl"] .language-switcher {
+  flex-direction: row-reverse;
+}
+
+/* Correction pour s'assurer que les boutons de langue gardent leur espacement */
+.language-switcher button {
+  margin: 0;
+}
+
+[dir="rtl"] .language-switcher button {
+  margin: 0;
+}
+
+/* Animations pour les popups */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out forwards;
+}
+
+/* Animation pour la popup de succès */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+/* Correction spécifique pour les boutons de langue en RTL */
+[dir="rtl"] .language-switcher .space-x-2 > * + * {
+  margin-left: 0 !important;
+  margin-right: 0.5rem !important;
+}
+
+/* Correction pour maintenir l'espacement entre les boutons FR et AR */
+.language-switcher .space-x-2 > * + * {
+  margin-left: 0.5rem;
+}
+
+[dir="rtl"] .language-switcher .space-x-2 > * + * {
+  margin-left: 0 !important;
+  margin-right: 0.5rem !important;
+}
+
+/* Correction pour maintenir l'espacement constant entre mode sombre et boutons de langue */
+.language-switcher {
+  margin-left: 1rem;
+}
+
+[dir="rtl"] .language-switcher {
+  margin-left: 0;
+  margin-right: 1rem;
+}
+
+/* S'assurer que l'espacement entre les boutons de langue reste constant */
+.language-switcher .space-x-2 > * + * {
+  margin-left: 0.5rem;
+}
+
+[dir="rtl"] .language-switcher .space-x-2 > * + * {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+/* Contrôle spécifique de l'espacement entre mode sombre et boutons de langue */
+.dark-mode-toggle + .language-switcher {
+  margin-left: 1rem;
+}
+
+[dir="rtl"] .dark-mode-toggle + .language-switcher {
+  margin-left: 0;
+  margin-right: 1rem;
+}
+
+/* S'assurer que l'espacement reste constant même en RTL */
+.nav-actions .dark-mode-toggle {
+  margin-right: 0;
+}
+
+[dir="rtl"] .nav-actions .dark-mode-toggle {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+/* SOLUTION SIMPLE : Garder la position fixe du logo et sélecteur en RTL */
+[dir="rtl"] .nav-header,
+[dir="rtl"] .nav-actions,
+[dir="rtl"] .logo-container,
+[dir="rtl"] .language-switcher {
+  flex-direction: row !important;
+}
+
+[dir="rtl"] .nav-header .space-x-3 > * + *,
+[dir="rtl"] .nav-header .space-x-4 > * + *,
+[dir="rtl"] .nav-actions .space-x-3 > * + *,
+[dir="rtl"] .nav-actions .space-x-4 > * + *,
+[dir="rtl"] .logo-container .space-x-3 > * + *,
+[dir="rtl"] .language-switcher .space-x-2 > * + * {
+  margin-left: inherit !important;
+  margin-right: 0 !important;
+}
+
+/* Règles RTL générales - SAUF POUR LA NAVIGATION */
+[dir="rtl"] .space-x-4 > * + *:not(.nav-header *):not(.nav-actions *):not(.logo-container *):not(.language-switcher *) {
+  margin-left: 0 !important;
+  margin-right: 1rem !important;
+}
+
+[dir="rtl"] .space-x-3 > * + *:not(.nav-header *):not(.nav-actions *):not(.logo-container *):not(.language-switcher *) {
+  margin-left: 0 !important;
+  margin-right: 0.75rem !important;
+}
+
+[dir="rtl"] .space-x-2 > * + *:not(.nav-header *):not(.nav-actions *):not(.logo-container *):not(.language-switcher *) {
+  margin-left: 0 !important;
+  margin-right: 0.5rem !important;
+}
+
+/* Règles supprimées - déjà définies plus haut */
+
+/* SOLUTION FINALE : Forcer la position fixe du logo et sélecteur */
+[dir="rtl"] .flex.justify-between.items-center {
+  flex-direction: row !important;
+}
+
+[dir="rtl"] .flex.justify-between.items-center > *:first-child {
+  order: 1 !important;
+}
+
+[dir="rtl"] .flex.justify-between.items-center > *:last-child {
+  order: 2 !important;
+}
+
+/* Correction pour maintenir l'espacement constant dans la navigation */
+.nav-actions > * + * {
+  margin-left: 1rem;
+}
+
+/* Règles supprimées - remplacées par la solution finale plus bas */
+
+/* Correction spécifique pour maintenir l'espacement exact des boutons */
+.nav-actions .dark-mode-toggle {
+  margin-right: 0;
+}
+
+.nav-actions .language-switcher {
+  margin-left: 1rem;
+  margin-right: 0;
+}
+
+.nav-actions a[href="/login"] {
+  margin-left: 1rem;
+  margin-right: 0;
+}
+
+.nav-actions a[href="/register"] {
+  margin-left: 1rem;
+  margin-right: 0;
+}
+
+/* Correction RTL pour maintenir l'espacement exact */
+[dir="rtl"] .nav-actions .dark-mode-toggle {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+[dir="rtl"] .nav-actions .language-switcher {
+  margin-left: 0;
+  margin-right: 1rem;
+}
+
+[dir="rtl"] .nav-actions a[href="/login"] {
+  margin-left: 0;
+  margin-right: 1rem;
+}
+
+[dir="rtl"] .nav-actions a[href="/register"] {
+  margin-left: 0;
+  margin-right: 1rem;
+}
+
+/* Correction pour éviter les conflits avec les classes Tailwind */
+[dir="rtl"] .nav-actions .space-x-4 > * + * {
+  margin-left: 0 !important;
+  margin-right: 1rem !important;
+}
+
+/* Règles supprimées - remplacées par la solution finale */
+
+/* Règles supprimées - remplacées par la solution finale */
+
+/* Correction pour éviter les conflits avec les classes Tailwind existantes */
+[dir="rtl"] .flex.items-center.space-x-4 {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .flex.items-center.space-x-4 > * + * {
+  margin-left: 0 !important;
+  margin-right: 1rem !important;
+}
+
+/* Correction pour maintenir la position du logo */
+[dir="rtl"] .flex.items-center.logo-container {
+  flex-direction: row-reverse;
+}
+
+/* Correction pour maintenir l'espacement des éléments dans le logo */
+[dir="rtl"] .flex.items-center.space-x-3 > * + * {
+  margin-left: 0;
+  margin-right: 0.75rem;
+}
+
+/* Correction spécifique pour le logo TASYIR en RTL */
+[dir="rtl"] .group.no-underline {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .group.no-underline .space-x-3 > * + * {
+  margin-left: 0;
+  margin-right: 0.75rem;
+}
+
+/* Correction pour maintenir la position du logo dans la navigation */
+[dir="rtl"] .flex.items-center:has(.logo-container) {
+  flex-direction: row-reverse;
+}
+
+/* Correction pour les boutons de langue spécifiquement */
+[dir="rtl"] .language-switcher button {
+  margin-left: 0;
+  margin-right: 0.25rem;
+}
+
+[dir="rtl"] .language-switcher button:first-child {
+  margin-right: 0;
+}
+
+/* Correction pour maintenir l'espacement constant entre tous les éléments */
+[dir="rtl"] .nav-header .flex.items-center.space-x-4 > * + * {
+  margin-left: 0;
+  margin-right: 1rem;
+}
+
+/* Correction générale pour les espacements en RTL */
+[dir="rtl"] .space-x-4 > * + * {
+  margin-left: 0;
+  margin-right: 1rem;
+}
+
+[dir="rtl"] .space-x-6 > * + * {
+  margin-left: 0;
+  margin-right: 1.5rem;
+}
+
+[dir="rtl"] .space-x-8 > * + * {
+  margin-left: 0;
+  margin-right: 2rem;
+}
+
+/* Correction pour les marges en RTL */
+[dir="rtl"] .ml-2 {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+[dir="rtl"] .ml-3 {
+  margin-left: 0;
+  margin-right: 0.75rem;
+}
+
+[dir="rtl"] .ml-4 {
+  margin-left: 0;
+  margin-right: 1rem;
+}
+
+[dir="rtl"] .mr-2 {
+  margin-right: 0;
+  margin-left: 0.5rem;
+}
+
+[dir="rtl"] .mr-3 {
+  margin-right: 0;
+  margin-left: 0.75rem;
+}
+
+[dir="rtl"] .mr-4 {
+  margin-right: 0;
+  margin-left: 1rem;
+}
+
+/* Correction pour les paddings en RTL */
+[dir="rtl"] .pl-4 {
+  padding-left: 0;
+  padding-right: 1rem;
+}
+
+[dir="rtl"] .pr-4 {
+  padding-right: 0;
+  padding-left: 1rem;
+}
+
+/* Correction pour les textes en RTL */
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+/* Correction pour les icônes et flèches en RTL */
+[dir="rtl"] .ml-2 {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+[dir="rtl"] .mr-3 {
+  margin-right: 0;
+  margin-left: 0.75rem;
+}
+
+[dir="rtl"] .mr-2 {
+  margin-right: 0;
+  margin-left: 0.5rem;
+}
+
+/* Correction pour les flèches en RTL */
+[dir="rtl"] svg[stroke-linecap="round"] {
+  transform: scaleX(-1);
+}
+
+/* Correction spécifique pour les flèches de navigation */
+[dir="rtl"] .arrow-right {
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .arrow-left {
+  transform: rotate(180deg);
+}
+
+/* Correction pour les boutons avec icônes en RTL */
+[dir="rtl"] .flex.items-center.justify-center svg {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+/* Correction pour les espacements dans les boutons en RTL */
+[dir="rtl"] .flex.items-center.justify-center > * + * {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+/* Styles personnalisés modernes */
+.input-modern {
+  @apply w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 shadow-sm;
+}
+
+/* Design moderne pour les cartes */
+.card-modern {
+  @apply bg-white rounded-2xl shadow-lg border border-gray-100 p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+}
+
+.card-glass {
+  @apply bg-white/80 backdrop-blur-md rounded-2xl shadow-lg border border-white/20;
+}
+
+/* Boutons modernes */
+.btn-modern {
+  @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn-primary-modern {
+  @apply btn-modern bg-gradient-to-r from-green-500 to-green-600 text-white shadow-lg hover:shadow-xl hover:from-green-600 hover:to-green-700 focus:ring-green-500;
+}
+
+.btn-secondary-modern {
+  @apply btn-modern bg-gradient-to-r from-gray-100 to-gray-200 text-gray-700 shadow-sm hover:shadow-md hover:from-gray-200 hover:to-gray-300 focus:ring-gray-500;
+}
+
+/* Navigation moderne */
+.nav-modern {
+  @apply bg-white/90 backdrop-blur-md border-b border-gray-200/50 sticky top-0 z-50;
+}
+
+/* Formulaires modernes */
+.form-modern {
+  @apply bg-white rounded-2xl shadow-xl border border-gray-100 p-8;
+}
+
+.form-input-modern {
+  @apply w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 shadow-sm;
+}
+
+.form-select-modern {
+  @apply w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 shadow-sm appearance-none bg-white;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full;
+}
+
+.badge-primary {
+  @apply bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full;
+}
+
+.badge-error {
+  @apply bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Scrollbar personnalisée */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Styles pour les cartes */
+.card-hover {
+  @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-1;
+}
+
+/* Styles pour les boutons */
+.btn-primary {
+  @apply px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all duration-200;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-all duration-200;
+}
+
+/* Correction pour le bouton secondary en mode sombre */
+.dark .btn-secondary {
+  @apply bg-gray-700 text-gray-200 hover:bg-gray-600 focus:ring-gray-400;
+}
+
+/* Correction pour les liens de navigation en mode sombre */
+.dark .text-gray-700 {
+  color: #e5e7eb !important;
+}
+
+.dark .hover\:text-purple-600:hover {
+  color: #a855f7 !important;
+}
+
+.dark .hover\:text-purple-400:hover {
+  color: #c084fc !important;
+}
+
+/* Correction pour les boutons avec bordure en mode sombre */
+.dark .border-gray-300 {
+  border-color: #6b7280 !important;
+}
+
+.dark .hover\:bg-gray-300:hover {
+  background-color: #6b7280 !important;
+}
+
+/* Styles pour les modales */
+.modal-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+}
+
+.modal-content {
+  @apply bg-white rounded-xl shadow-xl max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto;
+}
+
+/* Styles pour les graphiques */
+.chart-container {
+  @apply relative w-full h-64;
+}
+
+/* Styles pour les notifications */
+.notification {
+  @apply fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm;
+}
+
+.notification-success {
+  @apply bg-green-500 text-white;
+}
+
+.notification-error {
+  @apply bg-red-500 text-white;
+}
+
+.notification-warning {
+  @apply bg-yellow-500 text-white;
+}
+
+/* Styles pour les tableaux */
+.table-modern {
+  @apply w-full border-collapse bg-white rounded-lg overflow-hidden shadow-sm;
+}
+
+.table-modern th {
+  @apply px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider bg-gray-50;
+}
+
+.table-modern td {
+  @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900 border-t border-gray-200;
+}
+
+.table-modern tr:hover {
+  @apply bg-gray-50;
+}
+
+/* Styles pour les formulaires */
+.form-group {
+  @apply mb-4;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-gray-700 mb-2;
+}
+
+.form-input {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent;
+}
+
+.form-select {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white;
+}
+
+/* Styles pour les progress bars */
+.progress-bar {
+  @apply w-full bg-gray-200 rounded-full h-2;
+}
+
+.progress-fill {
+  @apply bg-gradient-to-r from-green-500 to-blue-500 h-2 rounded-full transition-all duration-500;
+}
+
+/* Styles pour les icônes */
+.icon-sm {
+  @apply w-4 h-4;
+}
+
+.icon-md {
+  @apply w-6 h-6;
+}
+
+.icon-lg {
+  @apply w-8 h-8;
+}
+
+/* Styles pour les gradients */
+.gradient-primary {
+  @apply bg-gradient-to-r from-green-500 to-blue-500;
+}
+
+.gradient-secondary {
+  @apply bg-gradient-to-r from-purple-500 to-pink-500;
+}
+
+/* Fix for gradient-primary class used in LanguageSwitcher */
+.bg-gradient-primary {
+  @apply bg-gradient-to-r from-green-500 to-blue-500;
+}
+
+/* Styles pour les animations de chargement */
+.loading-spinner {
+  @apply animate-spin rounded-full border-2 border-gray-300 border-t-green-500;
+}
+
+/* Styles pour les tooltips */
+.tooltip {
+  @apply absolute z-10 px-2 py-1 text-xs text-white bg-gray-900 rounded shadow-lg opacity-0 pointer-events-none transition-opacity duration-200;
+}
+
+.tooltip-trigger:hover .tooltip {
+  @apply opacity-100;
+}
+
+/* Styles pour les responsive */
+@media (max-width: 640px) {
+  .mobile-hidden {
+    @apply hidden;
+  }
+  
+  .mobile-full {
+  @apply w-full;
+}
+
+  .mobile-p-4 {
+    @apply p-4;
+}
+
+  .mobile-text-sm {
+    @apply text-sm;
+}
+
+  .mobile-text-lg {
+    @apply text-lg;
+}
+
+  .mobile-text-xl {
+    @apply text-xl;
+}
+
+  .mobile-text-2xl {
+    @apply text-2xl;
+}
+
+  .mobile-grid-1 {
+    @apply grid-cols-1;
+}
+
+  .mobile-flex-col {
+    @apply flex-col;
+}
+
+  .mobile-space-y-4 {
+    @apply space-y-4;
+}
+
+  .mobile-space-y-6 {
+    @apply space-y-6;
+}
+
+  .mobile-gap-4 {
+    @apply gap-4;
+}
+
+  .mobile-gap-6 {
+    @apply gap-6;
+}
+
+  .mobile-mb-4 {
+    @apply mb-4;
+  }
+  
+  .mobile-mb-6 {
+    @apply mb-6;
+  }
+  
+  .mobile-mb-8 {
+    @apply mb-8;
+  }
+  
+  .mobile-px-4 {
+    @apply px-4;
+  }
+  
+  .mobile-py-3 {
+    @apply py-3;
+  }
+  
+  .mobile-py-4 {
+    @apply py-4;
+  }
+  
+  .mobile-rounded-lg {
+    @apply rounded-lg;
+  }
+  
+  .mobile-rounded-xl {
+    @apply rounded-xl;
+  }
+  
+  .mobile-rounded-2xl {
+    @apply rounded-2xl;
+  }
+  
+  .mobile-shadow-md {
+    @apply shadow-md;
+  }
+  
+  .mobile-shadow-lg {
+    @apply shadow-lg;
+  }
+  
+  .mobile-shadow-xl {
+    @apply shadow-xl;
+  }
+}
+
+@media (min-width: 641px) {
+  .desktop-hidden {
+    @apply hidden;
+  }
+}
+
+/* Styles spécifiques pour iOS et Android */
+@supports (-webkit-touch-callout: none) {
+  /* iOS spécifique */
+  .ios-safe-area {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Amélioration du touch sur mobile */
+@media (hover: none) and (pointer: coarse) {
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  .touch-friendly {
+    @apply p-4;
+  }
+}
+
+/* Styles pour l'accessibilité */
+.sr-only {
+  @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+}
+
+/* Styles pour les focus */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2;
+}
+
+/* Styles pour les transitions */
+.transition-smooth {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+/* Styles pour les ombres */
+.shadow-soft {
+  @apply shadow-sm;
+}
+
+.shadow-medium {
+  @apply shadow-md;
+}
+
+.shadow-strong {
+  @apply shadow-lg;
+}
+
+/* Styles pour les bordures */
+.border-soft {
+  @apply border border-gray-200;
+}
+
+.border-medium {
+  @apply border-2 border-gray-300;
+}
+
+.border-strong {
+  @apply border-4 border-gray-400;
+}
+
+/* Styles pour éviter le zoom automatique sur mobile */
+@media screen and (max-width: 768px) {
+  /* Empêcher le zoom sur les inputs dans les popups */
+  .card-glass input[type="number"],
+  .card-glass input[type="email"],
+  .card-glass input[type="text"],
+  .card-glass textarea,
+  .card-glass select {
+    font-size: 16px !important;
+  }
+  
+  /* Ajuster la taille des popups sur mobile */
+  .card-glass {
+    max-width: 95vw !important;
+    margin: 0 auto !important;
+  }
+  
+  /* Réduire les paddings sur mobile */
+  .card-glass .p-4 {
+    padding: 0.75rem !important;
+  }
+  
+  /* Ajuster la taille des boutons sur mobile */
+  .card-glass button {
+    min-height: 44px !important; /* Taille minimale pour les touches tactiles */
+  }
+}
+
+/* Styles spécifiques pour les popups */
+.popup-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1rem;
+}
+
+.popup-content {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  max-width: 24rem;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Améliorations pour le mode sombre */
+.dark .popup-content {
+  background: #1f2937;
+  color: #f9fafb;
+  border: 1px solid #374151;
+}
+
+/* Amélioration de la lisibilité en mode sombre */
+.dark {
+  color-scheme: dark;
+}
+
+/* Amélioration du contraste pour les textes en mode sombre */
+.dark .text-gray-600 {
+  color: #d1d5db !important; /* Plus clair que gray-600 */
+}
+
+.dark .text-gray-700 {
+  color: #e5e7eb !important; /* Plus clair que gray-700 */
+}
+
+.dark .text-gray-800 {
+  color: #f3f4f6 !important; /* Plus clair que gray-800 */
+}
+
+/* Correction spécifique pour les boutons de langue en mode sombre */
+.dark .bg-white {
+  background-color: #374151 !important;
+}
+
+.dark .text-gray-700 {
+  color: #e5e7eb !important;
+}
+
+.dark .border-gray-300 {
+  border-color: #6b7280 !important;
+}
+
+.dark .hover\:bg-gray-50:hover {
+  background-color: #4b5563 !important;
+}
+
+.dark .hover\:text-gray-900:hover {
+  color: #f9fafb !important;
+}
+
+.dark .hover\:border-gray-400:hover {
+  border-color: #9ca3af !important;
+}
+
+/* Correction pour le texte TASYIR en mode sombre */
+.dark .bg-gradient-to-r.from-green-600.to-blue-600 {
+  background: linear-gradient(to right, #10b981, #3b82f6) !important;
+}
+
+.dark .bg-clip-text {
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+.dark .text-transparent {
+  color: transparent !important;
+}
+
+/* Correction spécifique pour le logo TASYIR en mode sombre */
+.dark .group-hover\:from-green-700.group-hover\:to-blue-700:hover {
+  background: linear-gradient(to right, #059669, #2563eb) !important;
+}
+
+/* S'assurer que le texte TASYIR reste visible en mode sombre */
+.dark span.bg-gradient-to-r.from-green-600.to-blue-600.bg-clip-text.text-transparent {
+  background: linear-gradient(to right, #10b981, #3b82f6) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+/* Correction pour les boutons de langue spécifiquement */
+.dark button[aria-label="Français"],
+.dark button[aria-label="العربية"] {
+  background-color: #374151 !important;
+  color: #e5e7eb !important;
+  border-color: #6b7280 !important;
+}
+
+.dark button[aria-label="Français"]:hover,
+.dark button[aria-label="العربية"]:hover {
+  background-color: #4b5563 !important;
+  color: #f9fafb !important;
+  border-color: #9ca3af !important;
+}
+
+/* Correction pour le bouton de déconnexion en mode sombre */
+.dark .text-red-600 {
+  color: #f87171 !important;
+}
+
+.dark .hover\:bg-red-50:hover {
+  background-color: #7f1d1d !important;
+}
+
+/* Correction pour les icônes SVG en mode sombre */
+.dark svg.text-gray-600 {
+  color: #d1d5db !important;
+}
+
+.dark svg.text-gray-300 {
+  color: #e5e7eb !important;
+}
+
+/* Correction pour les textes en mode sombre */
+.dark .text-gray-900 {
+  color: #f9fafb !important;
+}
+
+.dark .text-gray-500 {
+  color: #9ca3af !important;
+}
+
+/* Correction pour les backgrounds en mode sombre */
+.dark .bg-white\/50 {
+  background-color: rgba(55, 65, 81, 0.5) !important;
+}
+
+.dark .bg-gray-800\/50 {
+  background-color: rgba(31, 41, 55, 0.5) !important;
+}
+
+/* Correction pour les bordures en mode sombre */
+.dark .border-gray-200 {
+  border-color: #4b5563 !important;
+}
+
+.dark .border-gray-700 {
+  border-color: #6b7280 !important;
+}
+
+/* Amélioration des placeholders en mode sombre */
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #9ca3af !important; /* Plus visible que gray-400 */
+}
+
+/* Amélioration spécifique pour les champs de saisie en mode sombre */
+.dark input[type="text"],
+.dark input[type="number"],
+.dark input[type="email"],
+.dark input[type="password"],
+.dark textarea,
+.dark select {
+  background-color: #374151 !important; /* Fond sombre */
+  color: #f9fafb !important; /* Texte blanc */
+  border-color: #6b7280 !important; /* Bordure visible */
+}
+
+.dark input[type="text"]:focus,
+.dark input[type="number"]:focus,
+.dark input[type="email"]:focus,
+.dark input[type="password"]:focus,
+.dark textarea:focus,
+.dark select:focus {
+  background-color: #374151 !important; /* Garder le fond sombre même en focus */
+  color: #f9fafb !important; /* Garder le texte blanc */
+  border-color: #10b981 !important; /* Bordure verte en focus */
+}
+
+/* S'assurer que le texte saisi est visible en mode sombre */
+.dark input[type="text"]::placeholder,
+.dark input[type="number"]::placeholder,
+.dark input[type="email"]::placeholder,
+.dark input[type="password"]::placeholder,
+.dark textarea::placeholder {
+  color: #9ca3af !important; /* Placeholder visible */
+}
+
+/* Amélioration des bordures en mode sombre */
+.dark .border-gray-200 {
+  border-color: #4b5563 !important; /* Plus visible */
+}
+
+.dark .border-gray-300 {
+  border-color: #6b7280 !important; /* Plus visible */
+}
+
+/* Amélioration des backgrounds en mode sombre */
+.dark .bg-gray-50 {
+  background-color: #374151 !important; /* Plus sombre */
+}
+
+.dark .bg-gray-100 {
+  background-color: #4b5563 !important; /* Plus sombre */
+}
+
+/* Amélioration de la scrollbar en mode sombre */
+.dark ::-webkit-scrollbar-track {
+  background: #374151;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #6b7280;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Amélioration des cartes en mode sombre */
+.dark .card-modern {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f9fafb;
+}
+
+.dark .card-glass {
+  background-color: rgba(31, 41, 55, 0.8);
+  border-color: rgba(55, 65, 81, 0.5);
+}
+
+/* Amélioration des formulaires en mode sombre */
+.dark .form-input-modern {
+  background-color: #374151;
+  border-color: #6b7280;
+  color: #f9fafb;
+}
+
+.dark .form-input-modern:focus {
+  border-color: #10b981;
+  background-color: #374151;
+}
+
+.dark .form-select-modern {
+  background-color: #374151;
+  border-color: #6b7280;
+  color: #f9fafb;
+}
+
+/* Amélioration des boutons en mode sombre */
+.dark .btn-secondary-modern {
+  background: linear-gradient(to right, #374151, #4b5563);
+  color: #f9fafb;
+}
+
+.dark .btn-secondary-modern:hover {
+  background: linear-gradient(to right, #4b5563, #6b7280);
+}
+
+/* Amélioration de la navigation en mode sombre */
+.dark .nav-modern {
+  background-color: rgba(31, 41, 55, 0.9);
+  border-color: #374151;
+}
+
+/* Amélioration des tableaux en mode sombre */
+.dark .table-modern {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+.dark .table-modern th {
+  background-color: #374151;
+  color: #d1d5db;
+}
+
+.dark .table-modern td {
+  color: #f9fafb;
+  border-color: #374151;
+}
+
+.dark .table-modern tr:hover {
+  background-color: #374151;
+}
+
+/* Amélioration des badges en mode sombre */
+.dark .badge-success {
+  background-color: #065f46;
+  color: #6ee7b7;
+}
+
+.dark .badge-primary {
+  background-color: #1e40af;
+  color: #93c5fd;
+}
+
+.dark .badge-warning {
+  background-color: #92400e;
+  color: #fcd34d;
+}
+
+.dark .badge-error {
+  background-color: #991b1b;
+  color: #fca5a5;
+}
+
+/* Amélioration des notifications en mode sombre */
+.dark .notification {
+  background-color: #1f2937;
+  border: 1px solid #374151;
+}
+
+/* Amélioration des tooltips en mode sombre */
+.dark .tooltip {
+  background-color: #374151;
+  color: #f9fafb;
+  border: 1px solid #6b7280;
+}
+
+/* Amélioration des progress bars en mode sombre */
+.dark .progress-bar {
+  background-color: #374151;
+}
+
+/* Amélioration des modales en mode sombre */
+.dark .modal-content {
+  background-color: #1f2937;
+  color: #f9fafb;
+  border: 1px solid #374151;
+}
+
+/* Amélioration des graphiques en mode sombre */
+.dark .chart-container {
+  background-color: #1f2937;
+  border: 1px solid #374151;
+}
+
+/* Amélioration de l'accessibilité en mode sombre */
+.dark .focus-ring:focus {
+  ring-color: #10b981;
+  ring-offset-color: #1f2937;
+}
+
+/* Amélioration des transitions en mode sombre */
+.dark * {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Styles pour forcer l'affichage en français des calendriers */
+input[type="date"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Forcer l'affichage en français pour les calendriers */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0);
+}
+
+/* Styles pour les calendriers en français */
+input[type="date"][lang="fr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Forcer la localisation française des calendriers */
+input[type="date"] {
+  locale: "fr-FR";
+}
+
+/* Styles spécifiques pour forcer le français dans les calendriers */
+input[type="date"][lang="fr"]::-webkit-datetime-edit {
+  color: inherit;
+}
+
+input[type="date"][lang="fr"]::-webkit-datetime-edit-fields-wrapper {
+  color: inherit;
+}
+
+input[type="date"][lang="fr"]::-webkit-datetime-edit-text {
+  color: inherit;
+}
+
+input[type="date"][lang="fr"]::-webkit-datetime-edit-month-field {
+  color: inherit;
+}
+
+input[type="date"][lang="fr"]::-webkit-datetime-edit-day-field {
+  color: inherit;
+}
+
+input[type="date"][lang="fr"]::-webkit-datetime-edit-year-field {
+  color: inherit;
+}
+
+/* Styles pour Firefox */
+input[type="date"][lang="fr"]::-moz-datetime-edit {
+  color: inherit;
+}
+
+input[type="date"][lang="fr"]::-moz-datetime-edit-fields-wrapper {
+  color: inherit;
+}
+
+input[type="date"][lang="fr"]::-moz-datetime-edit-text {
+  color: inherit;
+}
+
+input[type="date"][lang="fr"]::-moz-datetime-edit-month-field {
+  color: inherit;
+}
+
+input[type="date"][lang="fr"]::-moz-datetime-edit-day-field {
+  color: inherit;
+}
+
+input[type="date"][lang="fr"]::-moz-datetime-edit-year-field {
+  color: inherit;
+}
+
+/* Styles spécifiques pour Chrome/Edge */
+input[type="date"]::-webkit-datetime-edit {
+  color: inherit;
+}
+
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  color: inherit;
+}
+
+input[type="date"]::-webkit-datetime-edit-text {
+  color: inherit;
+}
+
+input[type="date"]::-webkit-datetime-edit-month-field {
+  color: inherit;
+}
+
+input[type="date"]::-webkit-datetime-edit-day-field {
+  color: inherit;
+}
+
+input[type="date"]::-webkit-datetime-edit-year-field {
+  color: inherit;
+}
+
+/* Styles pour Firefox */
+input[type="date"]::-moz-datetime-edit {
+  color: inherit;
+}
+
+input[type="date"]::-moz-datetime-edit-fields-wrapper {
+  color: inherit;
+}
+
+input[type="date"]::-moz-datetime-edit-text {
+  color: inherit;
+}
+
+input[type="date"]::-moz-datetime-edit-month-field {
+  color: inherit;
+}
+
+input[type="date"]::-moz-datetime-edit-day-field {
+  color: inherit;
+}
+
+input[type="date"]::-moz-datetime-edit-year-field {
+  color: inherit;
+}
+
+/* Amélioration de l'apparence des calendriers */
+input[type="date"] {
+  position: relative;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+/* Masquer les boutons natifs du calendrier qui restent en anglais */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0);
+  cursor: pointer;
+}
+
+/* Forcer la localisation française pour les calendriers */
+input[type="date"][lang="fr"] {
+  locale: "fr-FR";
+  direction: ltr;
+  text-align: left;
+}
+
+/* Mode sombre pour les calendriers */
+.dark input[type="date"] {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+}
+
+/* Amélioration de l'apparence des calendriers sur mobile */
+@media (max-width: 768px) {
+  input[type="date"] {
+    font-size: 16px; /* Évite le zoom sur iOS */
+    padding: 0.75rem;
+  }
+}
+
+/* ========================================
+   SOLUTION ULTIME POUR LA POSITION FIXE DU LOGO ET SÉLECTEUR EN RTL
+   ======================================== */
+
+/* SOLUTION RADICALE : Désactiver complètement le RTL pour la navigation */
+[dir="rtl"] .flex.justify-between.items-center,
+[dir="rtl"] .nav-modern .flex.justify-between.items-center,
+[dir="rtl"] .nav-header,
+[dir="rtl"] .flex.justify-between.items-center.h-16,
+[dir="rtl"] div.flex.justify-between.items-center,
+[dir="rtl"] nav.nav-modern div.flex.justify-between.items-center,
+[dir="rtl"] div.nav-header {
+  direction: ltr !important;
+  flex-direction: row !important;
+}
+
+/* Forcer l'ordre LTR pour tous les éléments de navigation */
+[dir="rtl"] .flex.justify-between.items-center > *,
+[dir="rtl"] .nav-modern .flex.justify-between.items-center > *,
+[dir="rtl"] .nav-header > *,
+[dir="rtl"] div.flex.justify-between.items-center > *,
+[dir="rtl"] nav.nav-modern div.flex.justify-between.items-center > *,
+[dir="rtl"] div.nav-header > * {
+  direction: ltr !important;
+  flex-direction: row !important;
+}
+
+/* Forcer l'ordre spécifique : Logo à gauche, Actions à droite */
+[dir="rtl"] .flex.justify-between.items-center > *:first-child,
+[dir="rtl"] .nav-modern .flex.justify-between.items-center > *:first-child,
+[dir="rtl"] .nav-header > *:first-child,
+[dir="rtl"] div.flex.justify-between.items-center > *:first-child,
+[dir="rtl"] nav.nav-modern div.flex.justify-between.items-center > *:first-child,
+[dir="rtl"] div.nav-header > *:first-child {
+  order: 1 !important;
+}
+
+[dir="rtl"] .flex.justify-between.items-center > *:last-child,
+[dir="rtl"] .nav-modern .flex.justify-between.items-center > *:last-child,
+[dir="rtl"] .nav-header > *:last-child,
+[dir="rtl"] div.flex.justify-between.items-center > *:last-child,
+[dir="rtl"] nav.nav-modern div.flex.justify-between.items-center > *:last-child,
+[dir="rtl"] div.nav-header > *:last-child {
+  order: 2 !important;
+}
+
+/* Forcer l'ordre LTR pour tous les conteneurs flex internes */
+[dir="rtl"] .nav-header,
+[dir="rtl"] .nav-actions,
+[dir="rtl"] .logo-container,
+[dir="rtl"] .language-switcher,
+[dir="rtl"] .flex.items-center,
+[dir="rtl"] .flex.items-center.space-x-3,
+[dir="rtl"] .flex.items-center.space-x-4 {
+  direction: ltr !important;
+  flex-direction: row !important;
+}
+
+/* Garder les espacements LTR pour la navigation */
+[dir="rtl"] .nav-header .space-x-3 > * + *,
+[dir="rtl"] .nav-header .space-x-4 > * + *,
+[dir="rtl"] .nav-actions .space-x-3 > * + *,
+[dir="rtl"] .nav-actions .space-x-4 > * + *,
+[dir="rtl"] .logo-container .space-x-3 > * + *,
+[dir="rtl"] .language-switcher .space-x-2 > * + *,
+[dir="rtl"] .flex.items-center.space-x-3 > * + *,
+[dir="rtl"] .flex.items-center.space-x-4 > * + * {
+  margin-left: inherit !important;
+  margin-right: 0 !important;
+}
+
+/* SOLUTION SPÉCIFIQUE POUR LES ICÔNES DE LANGUE */
+/* Forcer l'espacement LTR pour tous les conteneurs d'icônes de langue */
+[dir="rtl"] .flex.items-center.space-x-2,
+[dir="rtl"] .flex.items-center.space-x-3,
+[dir="rtl"] .flex.items-center.space-x-4,
+[dir="rtl"] .flex.space-x-2,
+[dir="rtl"] .flex.space-x-3,
+[dir="rtl"] .flex.space-x-4 {
+  direction: ltr !important;
+}
+
+/* Forcer l'espacement LTR pour les icônes de langue spécifiquement */
+[dir="rtl"] .flex.items-center.space-x-2 > * + *,
+[dir="rtl"] .flex.items-center.space-x-3 > * + *,
+[dir="rtl"] .flex.items-center.space-x-4 > * + *,
+[dir="rtl"] .flex.space-x-2 > * + *,
+[dir="rtl"] .flex.space-x-3 > * + *,
+[dir="rtl"] .flex.space-x-4 > * + * {
+  margin-left: 0.5rem !important; /* space-x-2 */
+  margin-right: 0 !important;
+}
+
+/* Espacement spécifique pour space-x-3 */
+[dir="rtl"] .flex.items-center.space-x-3 > * + *,
+[dir="rtl"] .flex.space-x-3 > * + * {
+  margin-left: 0.75rem !important; /* space-x-3 */
+  margin-right: 0 !important;
+}
+
+/* Espacement spécifique pour space-x-4 */
+[dir="rtl"] .flex.items-center.space-x-4 > * + *,
+[dir="rtl"] .flex.space-x-4 > * + * {
+  margin-left: 1rem !important; /* space-x-4 */
+  margin-right: 0 !important;
+}
+
+/* SOLUTION SPÉCIFIQUE POUR LE LOGO TASYIR */
+/* Forcer l'espacement LTR pour le logo et son texte */
+[dir="rtl"] .flex.items-center.space-x-3.group,
+[dir="rtl"] .flex.items-center.space-x-3.group > * + * {
+  direction: ltr !important;
+  margin-left: 0.75rem !important; /* space-x-3 */
+  margin-right: 0 !important;
+}
+
+/* Forcer l'espacement LTR pour tous les liens avec logo */
+[dir="rtl"] a.flex.items-center.space-x-3,
+[dir="rtl"] a.flex.items-center.space-x-3 > * + * {
+  direction: ltr !important;
+  margin-left: 0.75rem !important; /* space-x-3 */
+  margin-right: 0 !important;
+}
+
+/* Forcer l'espacement LTR pour les conteneurs de logo */
+[dir="rtl"] .logo-container .flex.items-center.space-x-3,
+[dir="rtl"] .logo-container .flex.items-center.space-x-3 > * + * {
+  direction: ltr !important;
+  margin-left: 0.75rem !important; /* space-x-3 */
+  margin-right: 0 !important;
+}
+
+/* SOLUTION UNIVERSELLE POUR L'ICÔNE DE LA CARTE DANS LE LOGO */
+/* Forcer la position LTR pour TOUTES les icônes SVG du logo sur TOUTES les pages */
+[dir="rtl"] .flex.items-center.space-x-3.group svg,
+[dir="rtl"] a.flex.items-center.space-x-3 svg,
+[dir="rtl"] .logo-container svg,
+[dir="rtl"] .w-10.h-10.bg-gradient-to-r svg,
+[dir="rtl"] .w-8.h-8.bg-gradient-to-r svg,
+[dir="rtl"] .w-16.h-16.bg-gradient-to-r svg,
+[dir="rtl"] .w-12.h-12.bg-gradient-to-r svg,
+[dir="rtl"] .w-6.h-6.text-white,
+[dir="rtl"] .w-5.h-5.text-white,
+[dir="rtl"] .w-8.h-8.text-white {
+  direction: ltr !important;
+  transform: none !important;
+  margin: 0 !important;
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* Forcer la position LTR pour TOUS les conteneurs d'icônes du logo */
+[dir="rtl"] .w-10.h-10.bg-gradient-to-r.from-green-500.to-blue-500,
+[dir="rtl"] .w-8.h-8.bg-gradient-to-r.from-green-400.to-blue-400,
+[dir="rtl"] .w-16.h-16.bg-gradient-to-r.from-green-500.to-blue-500,
+[dir="rtl"] .w-12.h-12.bg-gradient-to-r.from-green-500.to-blue-500,
+[dir="rtl"] .w-10.h-10.bg-gradient-to-r.from-green-400.to-blue-400,
+[dir="rtl"] .w-8.h-8.bg-gradient-to-r.from-green-500.to-blue-500 {
+  direction: ltr !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  margin: 0 !important;
+}
+
+/* SOLUTION SPÉCIFIQUE POUR CHAQUE PAGE */
+/* Page Dashboard */
+[dir="rtl"] .max-w-7xl.mx-auto .flex.justify-between.items-center .flex.items-center svg,
+[dir="rtl"] .max-w-7xl.mx-auto .flex.justify-between.items-center .flex.items-center .w-10.h-10 svg {
+  direction: ltr !important;
+  transform: none !important;
+  margin: 0 !important;
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* Page AddExpense */
+[dir="rtl"] .nav-modern .flex.justify-between.items-center .flex.items-center svg,
+[dir="rtl"] .nav-modern .flex.justify-between.items-center .flex.items-center .w-10.h-10 svg {
+  direction: ltr !important;
+  transform: none !important;
+  margin: 0 !important;
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* Page Goals */
+[dir="rtl"] .nav-modern .flex.justify-between.items-center .flex.items-center svg,
+[dir="rtl"] .nav-modern .flex.justify-between.items-center .flex.items-center .w-10.h-10 svg {
+  direction: ltr !important;
+  transform: none !important;
+  margin: 0 !important;
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* Page Home */
+[dir="rtl"] .nav-header .flex.items-center.logo-container svg,
+[dir="rtl"] .nav-header .flex.items-center.logo-container .w-10.h-10 svg {
+  direction: ltr !important;
+  transform: none !important;
+  margin: 0 !important;
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* RÈGLE ULTIME : Forcer LTR pour TOUS les logos sur TOUTES les pages */
+[dir="rtl"] *[class*="bg-gradient-to-r"][class*="from-green"][class*="to-blue"] {
+  direction: ltr !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+[dir="rtl"] *[class*="bg-gradient-to-r"][class*="from-green"][class*="to-blue"] svg {
+  direction: ltr !important;
+  transform: none !important;
+  margin: 0 !important;
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* SOLUTION SIMPLIFIÉE : GARDER L'ESPACEMENT NATUREL EN LTR */
+/* Forcer seulement la direction LTR sans modifier l'espacement */
+[dir="rtl"] .flex.items-center.space-x-3.group,
+[dir="rtl"] a.flex.items-center.space-x-3,
+[dir="rtl"] .logo-container .flex.items-center.space-x-3 {
+  direction: ltr !important;
+}
+
+/* Garder l'espacement naturel de Tailwind en LTR */
+[dir="rtl"] .flex.items-center.space-x-3.group > * + *,
+[dir="rtl"] a.flex.items-center.space-x-3 > * + *,
+[dir="rtl"] .logo-container .flex.items-center.space-x-3 > * + * {
+  margin-left: 0.75rem !important; /* space-x-3 naturel */
+  margin-right: 0 !important;
+}
+
+/* RÈGLES SPÉCIFIQUES POUR CHAQUE PAGE - DIRECTION LTR SEULEMENT */
+/* Page Dashboard */
+[dir="rtl"] .max-w-7xl.mx-auto .flex.justify-between.items-center .flex.items-center.space-x-3 {
+  direction: ltr !important;
+}
+
+[dir="rtl"] .max-w-7xl.mx-auto .flex.justify-between.items-center .flex.items-center.space-x-3 > * + * {
+  margin-left: 0.75rem !important;
+  margin-right: 0 !important;
+}
+
+/* Page AddExpense */
+[dir="rtl"] .nav-modern .flex.justify-between.items-center .flex.items-center.space-x-3 {
+  direction: ltr !important;
+}
+
+[dir="rtl"] .nav-modern .flex.justify-between.items-center .flex.items-center.space-x-3 > * + * {
+  margin-left: 0.75rem !important;
+  margin-right: 0 !important;
+}
+
+/* Page Goals */
+[dir="rtl"] .nav-modern .flex.justify-between.items-center .flex.items-center.space-x-3 {
+  direction: ltr !important;
+}
+
+[dir="rtl"] .nav-modern .flex.justify-between.items-center .flex.items-center.space-x-3 > * + * {
+  margin-left: 0.75rem !important;
+  margin-right: 0 !important;
+}
+
+/* Page Home */
+[dir="rtl"] .nav-header .flex.items-center.logo-container .flex.items-center.space-x-3 {
+  direction: ltr !important;
+}
+
+[dir="rtl"] .nav-header .flex.items-center.logo-container .flex.items-center.space-x-3 > * + * {
+  margin-left: 0.75rem !important;
+  margin-right: 0 !important;
+}
